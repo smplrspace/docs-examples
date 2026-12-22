@@ -4,6 +4,7 @@ export interface Room extends UnknownData {
   name: string;
   occupancyRate: number;
   status: 'occupied' | 'available';
+  coordinates: { levelIndex: number; x: number; z: number }[];
 }
 
 export const rooms: Room[] = [

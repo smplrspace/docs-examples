@@ -80,7 +80,7 @@ const App: FC = () => {
         space.addDataLayer({
           id: 'rooms',
           type: 'polygon',
-          data: persistentTooltip ? A.take(rooms, 3) : rooms,
+          data: persistentTooltip ? [...A.take(rooms, 3)] : rooms,
           color: (d) =>
             smplr.Color.numericScale({
               name: smplr.Color.NumericScale.Purples,
@@ -102,7 +102,7 @@ const App: FC = () => {
         space.addDataLayer({
           id: 'rooms',
           type: 'polygon',
-          data: persistentTooltip ? A.take(rooms, 3) : rooms,
+          data: persistentTooltip ? [...A.take(rooms, 3)] : rooms,
           color: (d) =>
             smplr.Color.numericScale({
               name: smplr.Color.NumericScale.Blues,
@@ -153,7 +153,7 @@ const App: FC = () => {
         space.addDataLayer({
           id: 'rooms',
           type: 'polygon',
-          data: persistentTooltip ? A.take(rooms, 3) : rooms,
+          data: persistentTooltip ? [...A.take(rooms, 3)] : rooms,
           color: (d) =>
             smplr.Color.numericScale({
               name: smplr.Color.NumericScale.Greens,

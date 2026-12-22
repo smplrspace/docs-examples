@@ -8,8 +8,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@smplrspace/smplr-loader": "2.65.0",
-    "ramda": "0.28.0"
+    "@smplrspace/smplr-loader": "2.65.0"
   },
   "devDependencies": {
     "vite": "^7.0.0"
