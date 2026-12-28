@@ -1,0 +1,24 @@
+{
+  "name": "smplrspace-docs-examples",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "generate": "node scripts/generate-js.mjs",
+    "drift": "node scripts/drift.mjs",
+    "check": "node scripts/check.mjs",
+    "try": "node scripts/try.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.3",
+    "ts-blank-space": "0.10.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,60 @@
+name: Checks
+
+# What needs no browser. The examples themselves are run on your machine (`npm run check`, see the README), and a pull
+# request that changes one needs the label `examples checked` to say so.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  # To see when the latest commits arrived.
+  actions: read
+  # To remove the label after a push.
+  pull-requests: write
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # To show on the pull request that the label no longer holds. The last step would refuse it anyway. A pull request
+      # from a fork has no right to remove it.
+      - name: Remove the label after a push
+        # Not on a second attempt: by then the label may have been set on these commits.
+        if: github.event.action == 'synchronize' && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/examples%20checked" || true
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # The token is kept out of the environment and the git config that npm and the scripts it runs can read, and no
+      # package runs a script on install.
+      - run: npm ci --ignore-scripts
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: The JS matches the TS
+        if: ${{ !cancelled() }}
+        run: npm run drift
+
+      - name: A changed example has been checked
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/examples-checked.sh

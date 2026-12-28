@@ -1,0 +1,26 @@
+{
+  "name": "smplr-example-tooltips-react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mobily/ts-belt": "3.13.1",
+    "@smplrspace/smplr-loader": "latest",
+    "antd": "3.17.0",
+    "numeral": "2.0.6",
+    "react": "16.14.0",
+    "react-dom": "16.14.0"
+  },
+  "devDependencies": {
+    "@types/numeral": "2.0.5",
+    "@types/react": "16.14.72",
+    "@types/react-dom": "16.9.25",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
