@@ -11,7 +11,7 @@
   "dependencies": {
     "@mobily/ts-belt": "3.13.1",
     "@smplrspace/smplr-loader": "latest",
-    "antd": "3.17.0",
+    "antd": "3.26.20",
     "numeral": "2.0.6",
     "react": "16.14.0",
     "react-dom": "16.14.0"
