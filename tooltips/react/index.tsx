@@ -57,7 +57,7 @@ const App: FC = () => {
   const repositionProgrammaticTooltip = useRef<() => void>(() => {});
   const [hideProgrammaticTooltip, setHideProgrammaticTooltip] = useState(true);
 
-  // memoize so Viewer render once only (wrapped in memo)
+  // The same function on every render. The viewer starts once, with the first one it gets.
   const onReady = useCallback((space, smplr) => {
     setSpace(space);
     setSmplr(smplr);
@@ -252,6 +252,8 @@ const App: FC = () => {
         });
         // clear background tasks when we exit this mode
         return () => {
+          // Or a later resize of the viewer would bring this tooltip back.
+          repositionProgrammaticTooltip.current = () => {};
           setCustomTooltip(null);
           setHideProgrammaticTooltip(true);
           window.clearInterval(intervalId);

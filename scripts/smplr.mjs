@@ -26,7 +26,7 @@ export class Space extends real.Space {
   constructor(options) {
     super({ ...options, ...swap });
   }
-  startViewer(options) {
+  startViewer(options = {}) {
     return super.startViewer({
       ...options,
       onReady: (...args) => {
