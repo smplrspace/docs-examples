@@ -199,7 +199,6 @@ async function check(browser, { name, variant, id }) {
       layers: async () => (await record()).layers,
       hoverFor: (text, seconds) => hoverFor(page, text, seconds),
       hoverElement: (layer, text) => hoverElement(page, layer, text),
-      note: (text) => notes.push(text),
     });
     await page.waitForTimeout(500);
 

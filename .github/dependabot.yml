@@ -15,7 +15,7 @@ updates:
     ignore:
       # The loader is on `latest`, and an update would pin it.
       - dependency-name: '@smplrspace/*'
-      # Until PLT-795 moves the examples on, they stay on React 16 and Ant Design 3.
+      # The examples are written for React 16 and Ant Design 3.
       - dependency-name: react
         update-types: ['version-update:semver-major']
       - dependency-name: react-dom
