@@ -1,7 +1,7 @@
 # Smplrspace docs examples
 
-The code of every example in the [Smplrspace docs](https://docs.smplrspace.com). Each folder is a complete small
-project: nothing is shared between them.
+The code of every example in the [Smplrspace docs](https://docs.smplrspace.com). Each one is a complete small project
+in `examples/`: nothing is shared between them.
 
 | Example    | What it shows                              | Versions            |
 | ---------- | ------------------------------------------ | ------------------- |
@@ -13,7 +13,7 @@ project: nothing is shared between them.
 Copy one version into a new folder, then install and start it. You need Node 22.12 or later.
 
 ```bash
-npx degit smplrspace/docs-examples/iot/ts my-app
+npx degit smplrspace/docs-examples/examples/iot/ts my-app
 cd my-app
 npm install
 npm start
@@ -29,7 +29,7 @@ domain you serve the app from. The data belongs to the example's space too: repl
 
 ## Work on the examples
 
-The root of the repo only holds the tools that check the examples. It is on npm. `npm install` there, then:
+Outside `examples/`, the repo only holds the tools that check them. They are on npm: `npm install` at the root, then:
 
 | Command                         | What it does                                                    |
 | ------------------------------- | --------------------------------------------------------------- |
@@ -61,9 +61,9 @@ React examples are written in TSX only.
 
 ### Add an example
 
-1. Create `<name>/ts/` or `<name>/react/` with its own `package.json` and `start` and `build` scripts using Vite:
-   exact versions, except `latest` for `@smplrspace/smplr-loader`. Copy the shape of an existing one. `<name>/js/` is
-   written for you.
+1. Create `examples/<name>/ts/` or `examples/<name>/react/` with its own `package.json` and `start` and `build`
+   scripts using Vite: exact versions, except `latest` for `@smplrspace/smplr-loader`. Copy the shape of an existing
+   one. Its `js/` is written for you.
 2. Use a production space and its client token in the code.
 3. Add `checks/<name>.mjs`, which says what a working example shows.
 4. Run `npm run generate`, `npm run format` and `npm run check -- <name>`.

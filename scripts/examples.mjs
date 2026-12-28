@@ -4,16 +4,17 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
+export const EXAMPLES = 'examples';
 const VARIANTS = ['ts', 'js', 'react'];
 
-// An example is a folder at the root that holds a `ts`, `js` or `react` project.
+// An example is a folder in `examples/` that holds a `ts`, `js` or `react` project.
 export function examples() {
-  return readdirSync(ROOT, { withFileTypes: true })
+  return readdirSync(join(ROOT, EXAMPLES), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => ({
       name: entry.name,
       variants: VARIANTS.filter((variant) =>
-        existsSync(join(ROOT, entry.name, variant, 'package.json')),
+        existsSync(join(ROOT, EXAMPLES, entry.name, variant, 'package.json')),
       ),
     }))
     .filter((example) => example.variants.length);

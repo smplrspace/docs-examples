@@ -5,7 +5,7 @@ set -euo pipefail
 api="repos/$GITHUB_REPOSITORY"
 
 changed=$(gh api --paginate "$api/pulls/$PR/files" --jq '.[] | .filename, .previous_filename // empty')
-if ! grep -qE '^[^/]+/(ts|js|react)/' <<<"$changed"; then
+if ! grep -qE '^examples/[^/]+/(ts|js|react)/' <<<"$changed"; then
   echo "No example changes."
   exit 0
 fi

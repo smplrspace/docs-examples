@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: npm
     directories:
       - /
-      - /*/*
+      - /examples/*/*
     schedule:
       interval: monthly
     groups:

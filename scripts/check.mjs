@@ -16,7 +16,7 @@ import { dirname, join, relative } from 'node:path';
 import pixelmatch from 'pixelmatch';
 import { chromium } from 'playwright-core';
 import { PNG } from 'pngjs';
-import { ROOT, examples, sourceFiles } from './examples.mjs';
+import { EXAMPLES, ROOT, examples, sourceFiles } from './examples.mjs';
 import { BETA_LOADER, run, serve } from './server.mjs';
 import { devSpace, serveSmplrJs } from './smplr.mjs';
 
@@ -42,8 +42,9 @@ if (!selected.length) {
 
 function copyOut(id) {
   const dir = mkdtempSync(join(tmpdir(), 'smplr-example-'));
-  for (const path of sourceFiles(id)) {
-    const to = join(dir, relative(id, path));
+  const folder = `${EXAMPLES}/${id}`;
+  for (const path of sourceFiles(folder)) {
+    const to = join(dir, relative(folder, path));
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(join(ROOT, path), to);
   }

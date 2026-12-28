@@ -4,4 +4,4 @@ dist
 .env*.local
 checks/dev.local.json
 checks/results
-/*/*/package-lock.json
+/examples/*/*/package-lock.json

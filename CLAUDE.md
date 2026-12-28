@@ -1,7 +1,7 @@
 # docs-examples
 
-The code of every example in the Smplrspace docs. Each folder `<name>/{ts,js,react}/` is a complete project that people
-copy out with `degit`. The README has the commands.
+The code of every example in the Smplrspace docs. Each folder `examples/<name>/{ts,js,react}/` is a complete project
+that people copy out with `degit`. The README has the commands.
 
 ## Rules
 

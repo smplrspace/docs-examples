@@ -1,7 +1,7 @@
 // Serves one version of an example and opens it in a Chrome window: npm run try -- tooltips/react dev
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { ROOT, examples } from './examples.mjs';
+import { EXAMPLES, ROOT, examples } from './examples.mjs';
 import { BETA_LOADER, run, serve } from './server.mjs';
 import { devSpace, serveSmplrJs } from './smplr.mjs';
 
@@ -24,7 +24,7 @@ if (env === 'dev' && !space) {
   process.exit(1);
 }
 
-const dir = join(ROOT, name, variant);
+const dir = join(ROOT, EXAMPLES, name, variant);
 await run(dir, ['install', '--no-audit', '--no-fund']);
 if (env === 'dev') await run(dir, BETA_LOADER);
 const server = await serve(dir);

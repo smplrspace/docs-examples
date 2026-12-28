@@ -1,4 +1,4 @@
-// Writes each `<name>/js/` from `<name>/ts/`. Never edit the JS by hand: change the TS and run `npm run generate`.
+// Writes each `examples/<name>/js/` from its `ts/`. Never edit the JS by hand: change the TS and run `npm run generate`.
 import {
   copyFileSync,
   mkdirSync,
@@ -10,7 +10,7 @@ import {
 import { dirname, join, relative } from 'node:path';
 import * as prettier from 'prettier';
 import tsBlankSpace from 'ts-blank-space';
-import { ROOT, examples, sourceFiles } from './examples.mjs';
+import { EXAMPLES, ROOT, examples, sourceFiles } from './examples.mjs';
 
 const KEPT = ['node_modules', 'dist', 'package-lock.json'];
 
@@ -43,8 +43,8 @@ function toPackage(json) {
 
 for (const { name, variants } of examples()) {
   if (!variants.includes('ts')) continue;
-  const from = join(ROOT, name, 'ts');
-  const to = join(ROOT, name, 'js');
+  const from = join(ROOT, EXAMPLES, name, 'ts');
+  const to = join(ROOT, EXAMPLES, name, 'js');
 
   // Emptied first, so a file renamed or removed in the TS leaves nothing behind.
   mkdirSync(to, { recursive: true });
@@ -54,7 +54,7 @@ for (const { name, variants } of examples()) {
     }
   }
 
-  for (const path of sourceFiles(`${name}/ts`)) {
+  for (const path of sourceFiles(`${EXAMPLES}/${name}/ts`)) {
     const source = join(ROOT, path);
     const file = relative(from, source);
     if (file === 'tsconfig.json' || file === 'package-lock.json') continue;
