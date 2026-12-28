@@ -1,3 +1,7 @@
 node_modules
 dist
 .DS_Store
+.env*.local
+checks/dev.local.json
+checks/results
+/*/*/package-lock.json

@@ -1,0 +1,16 @@
+{
+  "name": "smplr-example-iot-js",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@smplrspace/smplr-loader": "latest"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}
