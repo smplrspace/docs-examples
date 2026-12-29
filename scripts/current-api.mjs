@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EXAMPLES, ROOT, sourceFiles } from './examples.mjs';
 
+// The rules match text, not parsed code, so an unusual way of writing a call can slip past one.
 // Each rule comes with a line it refuses and a line it accepts, tested on every run.
 const RULES = [
   {
