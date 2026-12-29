@@ -1,9 +1,8 @@
 // Fails when an example uses an older form of a Smplr.js call: readers copy these, so they show the current one.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { EXAMPLES, ROOT } from './examples.mjs';
+import { EXAMPLES, ROOT, sourceFiles } from './examples.mjs';
 
 // Each rule comes with a line it refuses and a line it accepts, tested on every run.
 const RULES = [
@@ -15,7 +14,7 @@ const RULES = [
   },
   {
     use: 'no `type` with the method of a layer type',
-    old: /\badd(?:Point|Icon|Poster|Polygon|Polyline|DottedPolyline|Furniture|Heatmap)DataLayer(?:<\w+>)?\(\{(?:(?!\}\))[\s\S]){0,400}?\btype:/,
+    old: /\badd(?:Point|Icon|Poster|Polygon|Polyline|DottedPolyline|Furniture|Heatmap)DataLayer(?:<[^(]*>)?\(\{(?:(?!\}\))[\s\S]){0,400}?\btype:\s*['"`](?:point|icon|poster|polygon|polyline|dotted-polyline|furniture|heatmap)['"`]/,
     refused: "space.addPointDataLayer({ id, type: 'point' })",
     accepted: "space.addPointDataLayer({ id }) })\nconst a = { type: 'b' }",
   },
@@ -57,9 +56,15 @@ const RULES = [
   },
   {
     use: 'disableFacadeMode on startViewer',
-    old: /\.startViewer\((?![\s\S]{0,600}?disableFacadeMode)/,
+    old: /[sS]pace(?:Ref\.current)?\??\.startViewer\((?![\s\S]{0,600}?disableFacadeMode)/,
     refused: 'space.startViewer({ preview: true })',
-    accepted: 'space.startViewer({ disableFacadeMode: false })',
+    accepted: 'map.startViewer({ onReady })',
+  },
+  {
+    use: 'motion on map.setCameraPlacement',
+    old: /[mM]ap(?:Ref\.current)?\??\.setCameraPlacement\((?!(?:(?!\}\))[\s\S]){0,300}?\bmotion\b)/,
+    refused: 'map.setCameraPlacement({ center, animate: true })',
+    accepted: "map.setCameraPlacement({ center, motion: 'ease' })",
   },
   {
     use: "tokens='date-fns' in formatDate",
@@ -75,13 +80,9 @@ for (const { old, refused, accepted } of RULES) {
 }
 
 // The JavaScript is generated from the TypeScript, and checked with it by `npm run drift`.
-const files = execFileSync(
-  'git',
-  ['ls-files', '--cached', '--others', '--exclude-standard', '--', EXAMPLES],
-  { cwd: ROOT, encoding: 'utf8' },
-)
-  .split('\n')
-  .filter((file) => /\.(tsx?|html)$/.test(file));
+const files = sourceFiles(EXAMPLES).filter((file) =>
+  /\.(tsx?|html)$/.test(file),
+);
 
 const found = files.flatMap((file) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
