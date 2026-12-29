@@ -53,6 +53,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run drift
 
+      - name: The examples use the current Smplr.js calls
+        if: ${{ !cancelled() }}
+        run: npm run current-api
+
       - name: A changed example has been checked
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:
