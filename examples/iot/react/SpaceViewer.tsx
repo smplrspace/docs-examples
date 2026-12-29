@@ -28,6 +28,7 @@ export const SpaceViewer: FC = () => {
         spaceRef.current.startViewer({
           preview: true,
           allowModeChange: true,
+          disableFacadeMode: false,
           onReady: () => setViewerReady(true),
           onError: (error) => console.error('Could not start viewer', error),
         });

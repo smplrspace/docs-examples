@@ -21,6 +21,7 @@ export const SpaceViewer: FC<SpaceViewerProps> = ({
         space.startViewer({
           preview: false,
           allowModeChange: true,
+          disableFacadeMode: false,
           onReady: () => onReady(space, smplr),
           onError: (error) => console.error('Could not start viewer', error),
           onResize,

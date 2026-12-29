@@ -15,7 +15,7 @@ const RULES = [
   },
   {
     use: '`image` on an icon layer',
-    old: /addIconDataLayer[^;]*?\bicon:/,
+    old: /addIconDataLayer[\s\S]{0,400}?\bicon:/,
     refused: 'space.addIconDataLayer({ id, icon: { url } })',
     accepted: 'space.addIconDataLayer({ id, image: { url } })',
   },
@@ -27,7 +27,7 @@ const RULES = [
   },
   {
     use: 'renderOptions.filter.background.clearColor',
-    old: /renderOptions[^;]*?\bbackgroundColor:/,
+    old: /[rR]enderOptions[\s\S]{0,200}?\bbackgroundColor\b/,
     refused: "renderOptions: { backgroundColor: '#fff' }",
     accepted: "style={{ backgroundColor: '#fff' }}",
   },
@@ -39,15 +39,21 @@ const RULES = [
   },
   {
     use: 'the sid of a space',
-    old: /\bdeprecated_id\b|spaceId\W+[0-9a-f]{8}-[0-9a-f]{4}-|\/(?:view|embed)\/[0-9a-f]{8}-[0-9a-f]{4}-/,
+    old: /\bdeprecated_id\b|space_?id\W+[0-9a-f]{8}-[0-9a-f]{4}-|\/(?:view|embed)\/[0-9a-f]{8}-[0-9a-f]{4}-/i,
     refused: "spaceId: '8d33f509-323b-411f-9dda-69e6cf75efde'",
     accepted: "spaceId: 'spc_jmzgbxxy'",
   },
   {
     use: 'named options in formatNumber',
-    old: /\{\{\s*formatNumber\s+[^\s}]+\s+['"]/,
+    old: /\{\{\s*formatNumber\s+[^\s}]+(?:\s+['"]|\s*\}\})/,
     refused: "{{formatNumber price '0,0.00'}}",
     accepted: "{{formatNumber rate style='percent'}}",
+  },
+  {
+    use: 'disableFacadeMode on startViewer',
+    old: /\.startViewer\((?![\s\S]{0,600}?disableFacadeMode)/,
+    refused: 'space.startViewer({ preview: true })',
+    accepted: 'space.startViewer({ disableFacadeMode: false })',
   },
   {
     use: "tokens='date-fns' in formatDate",

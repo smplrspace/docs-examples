@@ -20,6 +20,7 @@ function initSpace(smplr: Smplr) {
   space.startViewer({
     preview: true,
     allowModeChange: true,
+    disableFacadeMode: false,
     onReady: () => updateDataLayers(),
     onError: (error) => console.error('Could not start viewer', error),
   });
