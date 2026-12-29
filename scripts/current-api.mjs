@@ -14,6 +14,12 @@ const RULES = [
     accepted: 'space.addPointDataLayer({ id })',
   },
   {
+    use: 'no `type` with the method of a layer type',
+    old: /\badd(?:Point|Icon|Poster|Polygon|Polyline|DottedPolyline|Furniture|Heatmap)DataLayer(?:<\w+>)?\(\{(?:(?!\}\))[\s\S]){0,400}?\btype:/,
+    refused: "space.addPointDataLayer({ id, type: 'point' })",
+    accepted: "space.addPointDataLayer({ id }) })\nconst a = { type: 'b' }",
+  },
+  {
     use: '`image` on an icon layer',
     old: /addIconDataLayer[\s\S]{0,400}?\bicon:/,
     refused: 'space.addIconDataLayer({ id, icon: { url } })',
