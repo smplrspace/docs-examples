@@ -15,6 +15,8 @@ that people copy out with `degit`. The README has the commands.
   comments, screenshots, branch names, commit messages, pull request titles, descriptions and comments. Put nothing
   sensitive there: no secret, no customer name or data, no internal plan, price or unreleased feature. Linear may copy a
   card's text onto its pull request, so this holds for the cards of this repo too.
+- **The current form of each call.** `addPointDataLayer` rather than `addDataLayer`, and so on. `npm run current-api`
+  fails on the older forms: add a rule there when a call gets a new one.
 - **Client tokens (`pub_…`) only.** Example code and check files name production spaces; development spaces go in
   `checks/dev.local.json`, which is not committed.
 - **`js/` is generated** from `ts/` by `npm run generate`. Change the TypeScript, never the JavaScript.
@@ -51,7 +53,7 @@ opening a PR or merging one. This section holds what differs in this repo.
   (`docs/`, `feat/`, `imp/`, `fix/`, `dx/`, `upk/`). Every branch starts from `main`. Never commit or push to `main`.
 - **PR:** into `main`. Title `[PLT-123] Title`; description one line, `Closes [PLT-123. <card name>](<card link>)`, or
   `Part of` when the card has more PRs to come. No version label.
-- **Pre-PR:** `npm run format:check`, `npm run drift`, then `npm run check` for each example the change touches, or
+- **Pre-PR:** `npm run format:check`, `npm run drift`, `npm run current-api`, then `npm run check` for each example the change touches, or
   for all of them when it touches `scripts/` or `checks/`. Skip them for a change that only touches `CLAUDE.md`,
   `README.md`, `LICENSE` or `.claude/`.
 - **Pre-merge:** on a Dependabot PR, `npm run check` for the examples it changes, with the result posted on the PR.

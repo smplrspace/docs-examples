@@ -20,6 +20,7 @@ function initSpace(smplr: Smplr) {
   space.startViewer({
     preview: true,
     allowModeChange: true,
+    disableFacadeMode: false,
     onReady: () => updateDataLayers(),
     onError: (error) => console.error('Could not start viewer', error),
   });
@@ -33,9 +34,8 @@ function updateDataLayers() {
   space.removeDataLayer('beacons-range');
 
   // add new layers
-  space.addDataLayer<Stall>({
+  space.addPolygonDataLayer<Stall>({
     id: 'stalls',
-    type: 'polygon',
     data: stalls,
     tooltip: (d) => `${d.name} - ${d.hits} hits`,
     color: (d) =>
@@ -43,27 +43,24 @@ function updateDataLayers() {
     alpha: 0.7,
     height: 1.9,
   });
-  space.addDataLayer<Sensor>({
+  space.addPointDataLayer<Sensor>({
     id: 'sensors',
-    type: 'point',
     shape: 'sphere',
     data: sensors,
     tooltip: (d) => `Sensor ${d.id}`,
     color: '#357afc',
     diameter: 0.4,
   });
-  space.addDataLayer<Beacon>({
+  space.addPointDataLayer<Beacon>({
     id: 'beacons',
-    type: 'point',
     shape: 'sphere',
     data: beacons,
     tooltip: (d) => `${d.id} - range: ${d.range}m`,
     color: '#3a3c3c',
     diameter: 0.25,
   });
-  space.addDataLayer<Beacon>({
+  space.addPointDataLayer<Beacon>({
     id: 'beacons-range',
-    type: 'point',
     shape: 'sphere',
     data: beacons,
     color: '#727676',

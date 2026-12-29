@@ -10,6 +10,7 @@
     "format:check": "prettier --check .",
     "generate": "node scripts/generate-js.mjs",
     "drift": "node scripts/drift.mjs",
+    "current-api": "node scripts/current-api.mjs",
     "check": "node scripts/check.mjs",
     "try": "node scripts/try.mjs"
   },

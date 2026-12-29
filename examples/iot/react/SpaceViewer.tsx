@@ -28,6 +28,7 @@ export const SpaceViewer: FC = () => {
         spaceRef.current.startViewer({
           preview: true,
           allowModeChange: true,
+          disableFacadeMode: false,
           onReady: () => setViewerReady(true),
           onError: (error) => console.error('Could not start viewer', error),
         });
@@ -40,9 +41,8 @@ export const SpaceViewer: FC = () => {
     if (!viewerReady) {
       return;
     }
-    spaceRef.current.addDataLayer<Stall>({
+    spaceRef.current.addPolygonDataLayer<Stall>({
       id: 'stalls',
-      type: 'polygon',
       data: stalls,
       tooltip: (d) => `${d.name} - ${d.hits} hits`,
       color: (d) =>
@@ -50,27 +50,24 @@ export const SpaceViewer: FC = () => {
       alpha: 0.7,
       height: 1.9,
     });
-    spaceRef.current.addDataLayer<Sensor>({
+    spaceRef.current.addPointDataLayer<Sensor>({
       id: 'sensors',
-      type: 'point',
       shape: 'sphere',
       data: sensors,
       tooltip: (d) => `Sensor ${d.id}`,
       color: '#357afc',
       diameter: 0.4,
     });
-    spaceRef.current.addDataLayer<Beacon>({
+    spaceRef.current.addPointDataLayer<Beacon>({
       id: 'beacons',
-      type: 'point',
       shape: 'sphere',
       data: beacons,
       tooltip: (d) => `${d.id} - range: ${d.range}m`,
       color: '#3a3c3c',
       diameter: 0.25,
     });
-    spaceRef.current.addDataLayer<Beacon>({
+    spaceRef.current.addPointDataLayer<Beacon>({
       id: 'beacons-range',
-      type: 'point',
       shape: 'sphere',
       data: beacons,
       color: '#727676',

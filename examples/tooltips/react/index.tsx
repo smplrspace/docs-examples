@@ -73,9 +73,8 @@ const App: FC = () => {
       'background-color: pink; border: solid 1px palevioletred;';
     switch (tooltipMethod) {
       case 'Basic':
-        space.addDataLayer({
+        space.addPolygonDataLayer({
           id: 'rooms',
-          type: 'polygon',
           data: persistentTooltip ? [...A.take(rooms, 3)] : rooms,
           color: (d) =>
             smplr.Color.numericScale({
@@ -95,9 +94,8 @@ const App: FC = () => {
         });
         break;
       case 'HTML':
-        space.addDataLayer({
+        space.addPolygonDataLayer({
           id: 'rooms',
-          type: 'polygon',
           data: persistentTooltip ? [...A.take(rooms, 3)] : rooms,
           color: (d) =>
             smplr.Color.numericScale({
@@ -146,9 +144,8 @@ const App: FC = () => {
         });
         break;
       case 'Handlebars':
-        space.addDataLayer({
+        space.addPolygonDataLayer({
           id: 'rooms',
-          type: 'polygon',
           data: persistentTooltip ? [...A.take(rooms, 3)] : rooms,
           color: (d) =>
             smplr.Color.numericScale({
@@ -191,9 +188,8 @@ const App: FC = () => {
         });
         break;
       case 'Custom':
-        space.addDataLayer({
+        space.addPolygonDataLayer({
           id: 'rooms',
-          type: 'polygon',
           data: rooms,
           color: (d) =>
             smplr.Color.numericScale({
@@ -208,9 +204,8 @@ const App: FC = () => {
         });
         break;
       case 'Programmatic':
-        const layerController = space.addDataLayer({
+        const layerController = space.addPolygonDataLayer({
           id: 'rooms',
-          type: 'polygon',
           data: rooms,
           color: (d) =>
             smplr.Color.numericScale({

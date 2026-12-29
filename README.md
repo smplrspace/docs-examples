@@ -35,6 +35,7 @@ Outside `examples/`, the repo only holds the tools that check them. They are on 
 | ------------------------------- | --------------------------------------------------------------- |
 | `npm run generate`              | Writes every `js/` folder from its `ts/` folder                 |
 | `npm run format`                | Formats everything with Prettier                                |
+| `npm run current-api`           | Fails on an older form of a Smplr.js call                       |
 | `npm run check`                 | Copies out, installs, builds and runs every version, in Chrome  |
 | `npm run check -- iot`          | The same for one example, or one version with `iot/react`       |
 | `npm run check -- dev`          | The same on the development version of Smplr.js                 |
@@ -42,7 +43,7 @@ Outside `examples/`, the repo only holds the tools that check them. They are on 
 
 The checks need Google Chrome. They run on your machine, not on GitHub: run them for each example a pull request
 changes, put the result on the pull request, then set its label `examples checked`. GitHub only checks the formatting,
-the generated JavaScript and that label, and the label only counts when set after the last push.
+the generated JavaScript, the form of the Smplr.js calls and that label, and the label only counts when set after the last push.
 
 Screenshots are compared with the ones in `checks/shots/`. A difference is reported and never fails: open the
 `.diff.png` in `checks/results/` to see it. When a change is meant, copy the new screenshot over the old one.
