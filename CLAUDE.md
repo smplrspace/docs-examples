@@ -74,8 +74,8 @@ until then, follow this section, not their code.
 
 - `npm run typecheck`, in `ts/` and in `react/`, shows no error from the example's own files. `npm run check` only counts
   the errors. One exception, until the fix of the Smplr.js types is released (PLT-794): the options that depend on the
-  `shape` of a point layer or the `style` of a heatmap, such as `diameter`, `size` or `height`, and the parameter of a
-  function given to one of them. Do not work around these errors with a cast.
+  `shape`, `style` or `mode` of a layer, such as `diameter` on points, `height` on a heatmap or `stepSize` on a polyline,
+  and the parameter of a function given to one of them. Do not work around these errors with a cast.
 
 ### Dependencies
 
@@ -107,9 +107,9 @@ own. They are light only: no `ThemeProvider`, no `dark` class.
 @import 'basecoat-css/nova';
 ```
 
-Prefer native controls, such as radio buttons and checkboxes: Basecoat styles them, with no script, when they have the
-class `input` or are directly inside a `field`. A part that needs one
-imports `basecoat-css/basecoat` first, then its own, such as `basecoat-css/tabs`.
+Prefer native controls. Basecoat styles them by class: `input` for text fields, radio buttons and checkboxes, `select`,
+`textarea`, and `btn` for buttons. These need no script. A part that needs one imports `basecoat-css/basecoat` first, then
+its own, such as `basecoat-css/tabs` or `basecoat-css/range`.
 
 **In React**, imports use shadcn's `@/` paths, and `vite.config.ts` has the React and Tailwind plugins and
 `resolve: { tsconfigPaths: true }`. To set up shadcn, in the `react/` folder:
