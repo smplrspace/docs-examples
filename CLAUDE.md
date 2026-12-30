@@ -73,8 +73,9 @@ until then, follow this section, not their code.
   `verbatimModuleSyntax`: without it, a type can end up in the generated JavaScript and break its build.
 
 - `npm run typecheck`, in `ts/` and in `react/`, shows no error from the example's own files. `npm run check` only counts
-  the errors. One exception: `diameter` on a point layer, until the fix of the Smplr.js types is released (PLT-794). Do
-  not work around it with a cast.
+  the errors. One exception, until the fix of the Smplr.js types is released (PLT-794): the options that depend on the
+  `shape` of a point layer or the `style` of a heatmap, such as `diameter`, `size` or `height`, and the parameter of a
+  function given to one of them. Do not work around these errors with a cast.
 
 ### Dependencies
 
@@ -85,7 +86,8 @@ An example installs only what it uses, from this list. Ask before adding to it.
 - **With controls around the viewer:** Tailwind 4, with `@tailwindcss/vite`. In JS and TS, `basecoat-css`. In React, what
   shadcn installs: `shadcn`, `@base-ui/react`, `class-variance-authority`, `cn`, `lucide-react`, `tw-animate-css`.
 - **Dates:** `date-fns`.
-- **Charts:** `chart.js` in JS and TS, `recharts` in React through shadcn's chart component.
+- **Charts:** `chart.js` in JS and TS, `recharts` in React through shadcn's chart component. Both take their colors from the
+  example, not from the theme: the chart colors of the two themes differ.
 
 For the rest, no library: plain JavaScript for lists, `toLocaleString()` or `toFixed()` for numbers,
 `crypto.randomUUID()` for IDs, and the Smplr.js color scales for colors.
@@ -105,7 +107,8 @@ own. They are light only: no `ThemeProvider`, no `dark` class.
 @import 'basecoat-css/nova';
 ```
 
-Prefer native controls, such as radio buttons and checkboxes: Basecoat styles them, with no script. A part that needs one
+Prefer native controls, such as radio buttons and checkboxes: Basecoat styles them, with no script, when they have the
+class `input` or are directly inside a `field`. A part that needs one
 imports `basecoat-css/basecoat` first, then its own, such as `basecoat-css/tabs`.
 
 **In React**, imports use shadcn's `@/` paths, and `vite.config.ts` has the React and Tailwind plugins and
