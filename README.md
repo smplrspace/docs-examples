@@ -62,9 +62,9 @@ React examples are written in TSX only.
 
 ### Add an example
 
-1. Create `examples/<name>/ts/` or `examples/<name>/react/` with its own `package.json` and `start` and `build`
-   scripts using Vite: exact versions, except `latest` for `@smplrspace/smplr-loader`. Copy the shape of an existing
-   one. Its `js/` is written for you.
+1. Create `examples/<name>/ts/` and `examples/<name>/react/`, each with its own `package.json` and `start`, `build` and
+   `typecheck` scripts: exact versions, except `latest` for `@smplrspace/smplr-loader`. Follow "Writing an example" in
+   [CLAUDE.md](CLAUDE.md) rather than an existing example. The `js/` folder is written for you.
 2. Use a production space and its client token in the code.
 3. Add `checks/<name>.mjs`, which says what a working example shows.
 4. Run `npm run generate`, `npm run format` and `npm run check -- <name>`.

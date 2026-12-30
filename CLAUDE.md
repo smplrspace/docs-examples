@@ -25,6 +25,102 @@ that people copy out with `degit`. The README has the commands.
 - Screenshots are compared with the ones in `checks/shots/`, on your machine only. A difference is reported, never
   failed.
 
+## Writing an example
+
+`iot` and `tooltips` are older than this section and do not follow it yet. Each is rebuilt in a pull request of its own:
+until then, follow this section, not their code.
+
+- **TS, JS and React for every example.** The versions look alike: same layout, same controls, same texts.
+- **Simple code comes before few dependencies.** A library stays when it makes the example shorter or easier to read, and
+  goes when plain JavaScript or Smplr.js reads as well. Between two libraries, take the one readers most likely know.
+- **One of three layouts:** the viewer alone, the viewer with a bar on top for a few controls, or the viewer with a panel
+  on the right for lists and forms. The panel has its own vertical scroll. On a phone it goes under the viewer and still
+  scrolls on its own. The example fills the frame it is in.
+- **No title or description in the example:** the docs page shows them. Where there is a color scale, use the legend
+  built into the viewer.
+- **3D and 2D** in every example with a `Space` viewer, with the viewer's own button: `allowModeChange: true`. Where one
+  of the two makes no sense, say why on the card. The map and the editor do not have this option.
+- **What belongs to one space is grouped:** its ID, the token, the furniture IDs and the data, so readers can replace
+  them with theirs.
+- **The element the viewer mounts in has the class `smplr-embed`.** The checks find the viewer by it.
+- **Data is typed with a `type`, not an `interface`,** and without `UnknownData`. The data layers refuse an `interface`
+  that does not extend it.
+
+### Files
+
+- The code is in `src/`: `index.ts` or `index.tsx`, `style.css`, and the rest. `index.html` and the config files are at
+  the root of the example.
+- In `ts/`, imports are relative and have no file extension (`./data`). The JavaScript does not build otherwise.
+- `ts/` and `react/` each have one `tsconfig.json`:
+
+  ```json
+  {
+    "compilerOptions": {
+      "target": "esnext",
+      "module": "esnext",
+      "moduleResolution": "bundler",
+      "strict": true,
+      "skipLibCheck": true,
+      "noEmit": true,
+      "verbatimModuleSyntax": true,
+      "erasableSyntaxOnly": true,
+      "types": ["vite/client"]
+    }
+  }
+  ```
+
+  React adds `"jsx": "react-jsx"`, and `"paths": { "@/*": ["./src/*"] }` when it uses shadcn. Keep
+  `verbatimModuleSyntax`: without it, a type can end up in the generated JavaScript and break its build.
+
+- `npm run typecheck`, in `ts/` and in `react/`, shows no error from the example's own files. `npm run check` only counts
+  the errors. One exception: `diameter` on a point layer, until the fix of the Smplr.js types is released (PLT-794). Do
+  not work around it with a cast.
+
+### Dependencies
+
+An example installs only what it uses, from this list. Ask before adding to it.
+
+- **All:** `@smplrspace/smplr-loader`, Vite 8. TypeScript 7 in TS and React.
+- **React:** React 19, `@types/react`, `@types/react-dom`, `@vitejs/plugin-react`.
+- **With controls around the viewer:** Tailwind 4, with `@tailwindcss/vite`. In JS and TS, `basecoat-css`. In React, what
+  shadcn installs: `shadcn`, `@base-ui/react`, `class-variance-authority`, `cn`, `lucide-react`, `tw-animate-css`.
+- **Dates:** `date-fns`.
+- **Charts:** `chart.js` in JS and TS, `recharts` in React through shadcn's chart component.
+
+For the rest, no library: plain JavaScript for lists, `toLocaleString()` or `toFixed()` for numbers,
+`crypto.randomUUID()` for IDs, and the Smplr.js color scales for colors.
+
+### Styles
+
+An example with nothing around the viewer gets no Tailwind, shadcn or Basecoat. A short `style.css` sizes the viewer, and
+imports are relative in React too.
+
+The others have the default shadcn look, its `nova` style, with Tailwind classes for the layout and no styling of our
+own. They are light only: no `ThemeProvider`, no `dark` class.
+
+**In JS and TS**, `vite.config.ts` has the Tailwind plugin, and `style.css` starts with:
+
+```css
+@import 'tailwindcss';
+@import 'basecoat-css/nova';
+```
+
+Prefer native controls, such as radio buttons and checkboxes: Basecoat styles them, with no script. A part that needs one
+imports `basecoat-css/basecoat` first, then its own, such as `basecoat-css/tabs`.
+
+**In React**, imports use shadcn's `@/` paths, and `vite.config.ts` has the React and Tailwind plugins and
+`resolve: { tsconfigPaths: true }`. To set up shadcn, in the `react/` folder:
+
+1. With the config files in place, create a `src/style.css` that holds `@import 'tailwindcss';`.
+2. Run `npx shadcn init -d`, which writes `components.json` and the theme, then `npx shadcn add` with the components the
+   example uses.
+3. Remove the Geist font: the package `@fontsource-variable/geist`, its import and the `--font-sans` line in `style.css`.
+   React then uses the system font, like Basecoat on a computer that does not have Geist.
+4. Delete the generated files and the packages the example does not use, and add any package a component imports and
+   `package.json` lacks.
+5. Make every version exact: shadcn writes ranges.
+6. Run `npm run format` at the root of the repo.
+
 ## Running the checks
 
 GitHub does not run the examples. For each example a pull request changes, run `npm run check -- <example>` before
