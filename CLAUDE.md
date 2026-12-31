@@ -21,7 +21,8 @@ that people copy out with `degit`. The README has the commands.
   `checks/dev.local.json`, which is not committed.
 - **`js/` is generated** from `ts/` by `npm run generate`. Change the TypeScript, never the JavaScript.
 - **Every example has a check**, `checks/<name>.mjs`: `allowedErrors`, an optional `start(page)`, and `check(page, …)`,
-  which fails when what the example is about does not show.
+  which fails when what the example is about does not show. An optional `beforeScreenshot(page)` puts the example in the
+  state that the 3D and 2D screenshots show, and `check` starts from there.
 - **The checks run in 3D, then in 2D.** An example whose 2D cannot be checked exports `skip2d` from its check file, with
   the card that says why.
 - Screenshots are compared with the ones in `checks/shots/`, on your machine only. A difference is reported, never

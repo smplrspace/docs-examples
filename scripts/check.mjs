@@ -211,6 +211,10 @@ async function check(browser, { name, variant, id }) {
       }
       // Lets the camera settle.
       await page.waitForTimeout(5000);
+      if (spec.beforeScreenshot) {
+        await spec.beforeScreenshot(page);
+        await page.waitForTimeout(1000);
+      }
       notes.push(
         `${mode} screenshot: ${compare(shotName, await page.screenshot())}`,
       );
@@ -224,7 +228,7 @@ async function check(browser, { name, variant, id }) {
     }
     if (spec.skip2d) notes.push(`2d skipped: ${spec.skip2d}`);
 
-    // At phone size, a screenshot to look at. It has no baseline.
+    // At phone size, a screenshot of the example as it opens, to look at. It has no baseline.
     shotName = `${name}-${variant}-phone`;
     await page.setViewportSize(PHONE);
     await open();

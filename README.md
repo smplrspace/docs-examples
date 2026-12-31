@@ -49,9 +49,10 @@ Each version is checked in 3D, then in 2D. A check file that exports `skip2d`, w
 
 Screenshots are compared with the ones in `checks/shots/`: `tooltips-ts.png` in 3D, `tooltips-ts-2d.png` in 2D. A difference is
 reported and never fails: open the `.diff.png` in `checks/results/` to see it. When a change is meant, copy the new
-screenshot over the old one.
+screenshot over the old one. A check file can export `beforeScreenshot` to choose what they show: Tooltips shows its
+Handlebars tooltips, always on screen.
 
-`tooltips-ts-phone.png` shows the example at phone size and is not compared: open it to check the layout.
+`tooltips-ts-phone.png` shows the example at phone size, as it opens, and is not compared: open it to check the layout.
 
 Running on `dev` needs a development copy of each example's space, in `checks/dev.local.json` (not committed), in the
 shape of `checks/dev.local.example.json`. An example with no entry is skipped. Do this before releasing Smplr.js, or ask
