@@ -154,7 +154,7 @@ function drawRooms() {
 
       // Go through the first 3 rooms, one every 2 seconds
       const interval = setInterval(() => {
-        index = (index + 1) % 3;
+        index = (index + 1) % Math.min(3, rooms.length);
         update();
       }, 2000);
       // Hide the tooltip while the camera moves
