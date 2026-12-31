@@ -9,6 +9,7 @@ body {
   width: 100%;
   max-width: calc(16 / 9 * 75vh);
   aspect-ratio: 16 / 9;
+  min-height: 240px;
   background-color: #ecf1f5;
 }
 
