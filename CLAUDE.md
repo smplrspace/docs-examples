@@ -52,6 +52,9 @@ follow this section, not its code. `tooltips` is the model for an example with c
 
 - The code is in `src/`: `index.ts` or `index.tsx`, `style.css`, and the rest. `index.html` and the config files are at
   the root of the example.
+- **Few folders in `src/`.** Data files go in `src/data/` and helpers in `src/utils/`, each only when the example has more
+  than one such file: a single one stays directly in `src/`, such as `src/data.ts`. shadcn keeps its own folders,
+  `src/components/ui/`, and `src/lib/` if it needs a helper. Everything else sits directly in `src/`.
 - In `ts/`, imports are relative and have no file extension (`./data`). The JavaScript does not build otherwise.
 - `ts/` and `react/` each have one `tsconfig.json`:
 
