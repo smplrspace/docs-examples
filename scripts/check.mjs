@@ -29,6 +29,8 @@ if (targets.length > 1) {
   process.exit(1);
 }
 const RESULTS = join(ROOT, 'checks', 'results', env);
+const DESKTOP = { width: 1280, height: 900 };
+const PHONE = { width: 375, height: 812 };
 
 const selected = examples().flatMap(({ name, variants }) =>
   variants
@@ -135,6 +137,7 @@ async function check(browser, { name, variant, id }) {
   const notes = [];
   let server;
   let page;
+  let shotName = `${name}-${variant}`;
   const errors = [];
   const report = async () => {
     const record = page && (await readRecord(page).catch(() => null));
@@ -153,7 +156,7 @@ async function check(browser, { name, variant, id }) {
       readFileSync(join(dir, 'package.json'), 'utf8'),
     );
     if (scripts.typecheck) {
-      // Type errors do not fail until the published Smplr.js types are fixed (PLT-794). Anything else does.
+      // Type errors do not fail until the published Smplr.js types are fixed (PLT-801). Anything else does.
       await run(dir, ['run', 'typecheck']).catch((error) => {
         const count = error.message.match(/\): error TS\d+/g)?.length;
         if (!count || /^error TS\d+/m.test(error.message)) throw error;
@@ -162,7 +165,7 @@ async function check(browser, { name, variant, id }) {
     }
     server = await serve(dir, 'preview');
 
-    page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    page = await browser.newPage({ viewport: DESKTOP });
     page.on('console', (message) => {
       const { url } = message.location();
       if (message.type() === 'error' && !url.endsWith('/favicon.ico')) {
@@ -171,47 +174,71 @@ async function check(browser, { name, variant, id }) {
     });
     page.on('pageerror', (error) => errors.push(String(error.message)));
     await serveSmplrJs(page, { env, space });
-    await page.goto(server.url);
 
     const record = () => readRecord(page);
     const unexpected = async () =>
       [...errors, ...((await record())?.errors ?? [])].filter(
         (error) => !spec.allowedErrors.some((re) => re.test(error)),
       );
+    const failOnErrors = async () => {
+      const failed = await unexpected();
+      if (failed.length) {
+        throw new Error(['Unexpected errors', ...failed].join('\n'));
+      }
+    };
+    // Loads the page again, so the example is back to how it starts.
+    const open = async () => {
+      await page.goto(server.url);
+      try {
+        await spec.start?.(page);
+        await page.waitForFunction(() => window.__smplr?.ready, null, {
+          timeout: 30_000,
+        });
+      } catch {
+        throw new Error(
+          ['The viewer did not reach onReady', ...(await unexpected())].join(
+            '\n',
+          ),
+        );
+      }
+    };
 
-    try {
-      await spec.start?.(page);
-      await page.waitForFunction(() => window.__smplr?.ready, null, {
-        timeout: 30_000,
-      });
-    } catch {
-      throw new Error(
-        ['The viewer did not reach onReady', ...(await unexpected())].join(
-          '\n',
-        ),
+    for (const mode of spec.skip2d ? ['3d'] : ['3d', '2d']) {
+      shotName = `${name}-${variant}${mode === '2d' ? '-2d' : ''}`;
+      await open();
+      if (mode === '2d') {
+        await page.evaluate(() => window.__smplr.space.setMode('2d'));
+      }
+      // Lets the camera settle.
+      await page.waitForTimeout(5000);
+      if (spec.beforeScreenshot) {
+        await spec.beforeScreenshot(page);
+        await page.waitForTimeout(1000);
+      }
+      notes.push(
+        `${mode} screenshot: ${compare(shotName, await page.screenshot())}`,
       );
+      await spec.check(page, {
+        layers: async () => (await record()).layers,
+        hoverFor: (text, seconds) => hoverFor(page, text, seconds),
+        hoverElement: (layer, text) => hoverElement(page, layer, text),
+      });
+      await page.waitForTimeout(500);
+      await failOnErrors();
     }
-    // Lets the camera settle and the example's own messages close.
-    await page.waitForTimeout(5000);
-    notes.push(
-      `screenshot: ${compare(`${name}-${variant}`, await page.screenshot())}`,
-    );
-    await spec.check(page, {
-      layers: async () => (await record()).layers,
-      hoverFor: (text, seconds) => hoverFor(page, text, seconds),
-      hoverElement: (layer, text) => hoverElement(page, layer, text),
-    });
-    await page.waitForTimeout(500);
+    if (spec.skip2d) notes.push(`2d skipped: ${spec.skip2d}`);
 
-    const failed = await unexpected();
-    if (failed.length) {
-      throw new Error(['Unexpected errors', ...failed].join('\n'));
-    }
+    // At phone size, a screenshot of the example as it opens, to look at. It has no baseline.
+    shotName = `${name}-${variant}-phone`;
+    await page.setViewportSize(PHONE);
+    await open();
+    await page.waitForTimeout(5000);
+    writeFileSync(join(RESULTS, `${shotName}.png`), await page.screenshot());
+    await failOnErrors();
     return { id, status: 'PASS', notes };
   } catch (error) {
     const shot = await page?.screenshot().catch(() => null);
-    if (shot)
-      writeFileSync(join(RESULTS, `${name}-${variant}.failed.png`), shot);
+    if (shot) writeFileSync(join(RESULTS, `${shotName}.failed.png`), shot);
     // What the page reported often says why something did not show.
     return {
       id,

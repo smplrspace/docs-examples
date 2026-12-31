@@ -6,7 +6,7 @@ in `examples/`: nothing is shared between them.
 | Example    | What it shows                              | Versions            |
 | ---------- | ------------------------------------------ | ------------------- |
 | `iot`      | Stalls, sensors and beacons as data layers | `ts`, `js`, `react` |
-| `tooltips` | Five ways to show a tooltip on a room      | `react`             |
+| `tooltips` | Five ways to show a tooltip on a room      | `ts`, `js`, `react` |
 
 ## Run an example
 
@@ -23,9 +23,9 @@ The examples ask for the latest Smplr.js loader, and the exact versions of every
 
 ## Use your own space
 
-Change the space ID and the client token where the example creates its `Space`, and check that the token allows the
-domain you serve the app from. The data belongs to the example's space too: replace the element IDs and coordinates in
-`data.ts` or `data.js` with yours.
+Change the space ID and the client token, and check that the token allows the domain you serve the app from. They are in
+`data.ts` or `data.js`, or where the example creates its `Space`. The data belongs to the example's space too: replace the
+element IDs and coordinates in the same data file with yours.
 
 ## Work on the examples
 
@@ -45,8 +45,14 @@ The checks need Google Chrome. They run on your machine, not on GitHub: run them
 changes, put the result on the pull request, then set its label `examples checked`. GitHub only checks the formatting,
 the generated JavaScript, the form of the Smplr.js calls and that label, and the label only counts when set after the last push.
 
-Screenshots are compared with the ones in `checks/shots/`. A difference is reported and never fails: open the
-`.diff.png` in `checks/results/` to see it. When a change is meant, copy the new screenshot over the old one.
+Each version is checked in 3D, then in 2D. A check file that exports `skip2d`, with the reason, is only checked in 3D.
+
+Screenshots are compared with the ones in `checks/shots/`: `tooltips-ts.png` in 3D, `tooltips-ts-2d.png` in 2D. A difference is
+reported and never fails: open the `.diff.png` in `checks/results/` to see it. When a change is meant, copy the new
+screenshot over the old one. A check file can export `beforeScreenshot` to choose what they show: Tooltips shows its
+Handlebars tooltips, always on screen.
+
+`tooltips-ts-phone.png` shows the example at phone size, as it opens, and is not compared: open it to check the layout.
 
 Running on `dev` needs a development copy of each example's space, in `checks/dev.local.json` (not committed), in the
 shape of `checks/dev.local.example.json`. An example with no entry is skipped. Do this before releasing Smplr.js, or ask
@@ -64,7 +70,7 @@ React examples are written in TSX only.
 
 1. Create `examples/<name>/ts/` and `examples/<name>/react/`, each with its own `package.json` and `start`, `build` and
    `typecheck` scripts: exact versions, except `latest` for `@smplrspace/smplr-loader`. Follow "Writing an example" in
-   [CLAUDE.md](CLAUDE.md) rather than an existing example. The `js/` folder is written for you.
+   [CLAUDE.md](CLAUDE.md), which also names the example to take as a model. The `js/` folder is written for you.
 2. Use a production space and its client token in the code.
 3. Add `checks/<name>.mjs`, which says what a working example shows.
 4. Run `npm run generate`, `npm run format` and `npm run check -- <name>`.

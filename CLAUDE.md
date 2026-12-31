@@ -21,14 +21,17 @@ that people copy out with `degit`. The README has the commands.
   `checks/dev.local.json`, which is not committed.
 - **`js/` is generated** from `ts/` by `npm run generate`. Change the TypeScript, never the JavaScript.
 - **Every example has a check**, `checks/<name>.mjs`: `allowedErrors`, an optional `start(page)`, and `check(page, …)`,
-  which fails when what the example is about does not show.
+  which fails when what the example is about does not show. An optional `beforeScreenshot(page)` puts the example in the
+  state that the 3D and 2D screenshots show, and `check` starts from there.
+- **The checks run in 3D, then in 2D.** An example whose 2D cannot be checked exports `skip2d` from its check file, with
+  the card that says why.
 - Screenshots are compared with the ones in `checks/shots/`, on your machine only. A difference is reported, never
-  failed.
+  failed. The one at phone size is not compared: open it and look.
 
 ## Writing an example
 
-`iot` and `tooltips` are older than this section and do not follow it yet. Each is rebuilt in a pull request of its own:
-until then, follow this section, not their code.
+`iot` is older than this section and does not follow it yet. It is rebuilt in a pull request of its own: until then,
+follow this section, not its code. `tooltips` is the model for an example with controls around the viewer.
 
 - **TS, JS and React for every example.** The versions look alike: same layout, same controls, same texts.
 - **Simple code comes before few dependencies.** A library stays when it makes the example shorter or easier to read, and
@@ -40,6 +43,9 @@ until then, follow this section, not their code.
   built into the viewer.
 - **3D and 2D** in every example with a `Space` viewer, with the viewer's own button: `allowModeChange: true`. Where one
   of the two makes no sense, say why on the card. The map and the editor do not have this option.
+- **The viewer's controls are at the center left, its legend at the top right,** in every example:
+  `controlsPosition: 'center-left'`, and `legendPosition: 'top-right'` where there is a legend. The editor does not have
+  these options.
 - **What belongs to one space is grouped:** its ID, the token, the furniture IDs and the data, so readers can replace
   them with theirs.
 - **The element the viewer mounts in has the class `smplr-embed`.** The checks find the viewer by it.
@@ -50,6 +56,9 @@ until then, follow this section, not their code.
 
 - The code is in `src/`: `index.ts` or `index.tsx`, `style.css`, and the rest. `index.html` and the config files are at
   the root of the example.
+- **Few folders in `src/`.** Data files go in `src/data/` and helpers in `src/utils/`, each only when the example has more
+  than one such file: a single one stays directly in `src/`, such as `src/data.ts`. shadcn keeps its own folders,
+  `src/components/ui/`, and `src/lib/` if it needs a helper. Everything else sits directly in `src/`.
 - In `ts/`, imports are relative and have no file extension (`./data`). The JavaScript does not build otherwise.
 - `ts/` and `react/` each have one `tsconfig.json`:
 
@@ -73,7 +82,7 @@ until then, follow this section, not their code.
   `verbatimModuleSyntax`: without it, a type can end up in the generated JavaScript and break its build.
 
 - `npm run typecheck`, in `ts/` and in `react/`, shows no error from the example's own files. `npm run check` only counts
-  the errors. One exception, until the fix of the Smplr.js types is released (PLT-794): the options that depend on the
+  the errors. One exception, until the fix of the Smplr.js types is released (PLT-801): the options that depend on the
   `shape`, `style` or `mode` of a layer, such as `diameter` on points, `height` on a heatmap or `stepSize` on a polyline,
   and the parameter of a function given to one of them. Do not work around these errors with a cast.
 

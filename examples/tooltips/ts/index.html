@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tooltips</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="flex h-dvh flex-col sm:flex-row">
+      <div
+        class="@container-size relative h-3/5 overflow-hidden sm:h-full sm:flex-1"
+      >
+        <div id="viewer" class="smplr-embed absolute inset-0"></div>
+
+        <!-- The tooltip of the Custom and Programmatic modes: an element like any other in your app. -->
+        <div
+          id="tooltip"
+          class="card absolute w-[45%] max-w-60 gap-2"
+          data-size="sm"
+          hidden
+        >
+          <header>
+            <h3 id="tooltip-name"></h3>
+          </header>
+          <section class="flex flex-col gap-2">
+            <img
+              class="h-[12cqh] w-full rounded-md object-cover"
+              src="https://pub-ae2ae64171684380b5df4b44d0f34bab.r2.dev/meeting-room-photo.png"
+              alt=""
+            />
+            <p class="flex justify-between">
+              <span class="text-muted-foreground">Occupancy</span>
+              <span id="tooltip-rate"></span>
+            </p>
+            <button id="tooltip-button" class="btn" type="button">
+              Do something
+            </button>
+            <em class="text-xs text-muted-foreground">(custom)</em>
+          </section>
+        </div>
+      </div>
+
+      <form
+        id="controls"
+        class="flex flex-1 flex-col gap-6 overflow-y-auto border-t p-4 sm:w-70 sm:flex-none sm:border-t-0 sm:border-l"
+      >
+        <p class="text-sm text-muted-foreground">
+          Hover over the rooms to see their tooltips.
+        </p>
+
+        <div class="grid gap-4" role="radiogroup" aria-label="Tooltip">
+          <label class="label items-start">
+            <input
+              class="input"
+              type="radio"
+              name="mode"
+              value="Basic"
+              checked
+            />
+            <span class="grid gap-1.5">
+              Basic
+              <span class="leading-snug font-normal text-muted-foreground"
+                >Simple text, like in the 90s.</span
+              >
+            </span>
+          </label>
+          <label class="label items-start">
+            <input class="input" type="radio" name="mode" value="HTML" />
+            <span class="grid gap-1.5">
+              HTML
+              <span class="leading-snug font-normal text-muted-foreground"
+                >A string that is sanitized to HTML.</span
+              >
+            </span>
+          </label>
+          <label class="label items-start">
+            <input class="input" type="radio" name="mode" value="Handlebars" />
+            <span class="grid gap-1.5">
+              Handlebars
+              <span class="leading-snug font-normal text-muted-foreground"
+                >A template filled in with the hovered room.</span
+              >
+            </span>
+          </label>
+          <label class="label items-start">
+            <input class="input" type="radio" name="mode" value="Custom" />
+            <span class="grid gap-1.5">
+              Custom
+              <span class="leading-snug font-normal text-muted-foreground"
+                >Your own element, shown and placed on hover events.</span
+              >
+            </span>
+          </label>
+          <label class="label items-start">
+            <input
+              class="input"
+              type="radio"
+              name="mode"
+              value="Programmatic"
+            />
+            <span class="grid gap-1.5">
+              Programmatic
+              <span class="leading-snug font-normal text-muted-foreground"
+                >Your own element, controlled from code without hovering.</span
+              >
+            </span>
+          </label>
+        </div>
+
+        <div class="grid gap-4">
+          <label class="label">
+            <input id="custom-style" class="input peer" type="checkbox" />
+            <span class="peer-disabled:opacity-50"
+              >Custom CSS on the container</span
+            >
+          </label>
+          <label class="label">
+            <input id="persistent" class="input peer" type="checkbox" />
+            <span class="peer-disabled:opacity-50"
+              >Always on screen (persistent)</span
+            >
+          </label>
+        </div>
+      </form>
+    </div>
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

@@ -1,11 +1,16 @@
-import type { UnknownData } from '@smplrspace/smplr-loader';
+// What belongs to this space. To use your own, change its ID, the token, and the rooms.
+export const SPACE = {
+  spaceId: 'spc_p0r0pe7n',
+  clientToken: 'pub_0fe9d05e7b9b425db3c6017a2b5786c4',
+};
 
-export interface Room extends UnknownData {
+export type Room = {
+  id: string;
   name: string;
   occupancyRate: number;
   status: 'occupied' | 'available';
   coordinates: { levelIndex: number; x: number; z: number }[];
-}
+};
 
 export const rooms: Room[] = [
   {
@@ -187,6 +192,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '0a4f1c52-6d0e-4b7a-9f3b-1e5d8c7a2b10',
     name: 'Room FRE',
     occupancyRate: 0.3,
     status: 'occupied',
@@ -214,6 +220,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '1b5e2d63-7e1f-4c8b-8a4c-2f6e9d8b3c21',
     name: 'Room HFD',
     occupancyRate: 0.5,
     status: 'available',
@@ -241,6 +248,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '2c6f3e74-8f2a-4d9c-9b5d-3a7f0e9c4d32',
     name: 'Room JKI',
     occupancyRate: 0.1,
     status: 'available',
@@ -268,6 +276,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '3d7a4f85-9a3b-4ead-8c6e-4b8a1fad5e43',
     name: 'Room HTI',
     occupancyRate: 0.8,
     status: 'occupied',
@@ -295,6 +304,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '4e8b5a96-0b4c-4fbe-9d7f-5c9b2abe6f54',
     name: 'Room DSQ',
     occupancyRate: 0.7,
     status: 'occupied',
@@ -322,6 +332,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '5f9c6ba7-1c5d-40cf-8e8a-6dac3bcf7a65',
     name: 'Room LLK',
     occupancyRate: 0.6,
     status: 'available',
@@ -349,6 +360,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '6aad7cb8-2d6e-41da-9f9b-7ebd4cda8b76',
     name: 'Room OPH',
     occupancyRate: 0.3,
     status: 'available',
@@ -376,6 +388,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '7bbe8dc9-3e7f-42eb-80ac-8fce5deb9c87',
     name: 'Room HUT',
     occupancyRate: 0.8,
     status: 'occupied',
@@ -403,6 +416,7 @@ export const rooms: Room[] = [
     ],
   },
   {
+    id: '8ccf9eda-4f8a-43fc-91bd-90df6efcad98',
     name: 'Room K34',
     occupancyRate: 0.05,
     status: 'available',

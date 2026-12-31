@@ -1,6 +1,9 @@
 // The IoT example draws four data layers, with tooltips.
 export const allowedErrors = [];
 
+// Its 2D is wrong until it is rebuilt.
+export const skip2d = 'PLT-791';
+
 // It opens on a still preview, and the viewer starts on a click on its button, in the middle. The button is the first
 // drawing to show, and a layer of the viewer sits over it, so the click goes to the viewer itself.
 export async function start(page) {

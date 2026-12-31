@@ -5,37 +5,42 @@ const HOVER = {
   Basic: '(text only)',
   HTML: '(HTML)',
   Handlebars: '(templated)',
-  Custom: '(custom react component)',
+  Custom: '(custom)',
 };
 
+// The label of a mode starts with its name, then says what it does.
+async function pick(page, mode) {
+  await page.mouse.move(0, 0);
+  await page.getByRole('radio', { name: new RegExp(`^${mode}`) }).click();
+}
+
+const persistent = (page) =>
+  page.getByRole('checkbox', { name: /^Always on screen/ });
+
+// The screenshots show the tooltips drawn from the Handlebars template. Always on screen, the example has three.
+export async function beforeScreenshot(page) {
+  await pick(page, 'Handlebars');
+  await persistent(page).check();
+  await page.getByText(HOVER.Handlebars).first().waitFor({ timeout: 10_000 });
+}
+
 export async function check(page, { layers, hoverFor }) {
-  const pick = async (method) => {
-    await page.mouse.move(0, 0);
-    await page
-      .locator('.ant-radio-button-wrapper')
-      .getByText(method, { exact: true })
-      .click();
-  };
+  // The screenshot left the tooltips always on screen, where hovering would prove nothing.
+  await persistent(page).uncheck();
 
   if (!(await layers()).includes('rooms')) {
     throw new Error('Data layer "rooms" is missing');
   }
-  for (const [method, text] of Object.entries(HOVER)) {
-    // Basic is the one already selected.
-    if (method !== 'Basic') await pick(method);
+  for (const [mode, text] of Object.entries(HOVER)) {
+    await pick(page, mode);
+    await page.getByText(text).first().waitFor({ state: 'hidden' });
     await hoverFor(text);
   }
 
   // Programmatic shows a tooltip by itself and moves it to another room every two seconds.
-  await pick('Programmatic');
-  await page.mouse.move(0, 0);
-  const selector = '.smplr-wrapper > div:not(.smplr-embed) h3';
-  const title = page.locator(selector);
+  await pick(page, 'Programmatic');
+  const title = page.getByRole('heading', { name: /^Room / });
   await title.waitFor({ timeout: 10_000 });
   const first = await title.textContent();
-  await page.waitForFunction(
-    ([css, name]) => document.querySelector(css)?.textContent !== name,
-    [selector, first],
-    { timeout: 10_000 },
-  );
+  await title.filter({ hasNotText: first }).waitFor({ timeout: 10_000 });
 }

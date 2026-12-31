@@ -25,6 +25,7 @@ const swap = ${JSON.stringify(space ?? {})};
 export class Space extends real.Space {
   constructor(options) {
     super({ ...options, ...swap });
+    record.space = this;
   }
   startViewer(options = {}) {
     return super.startViewer({
