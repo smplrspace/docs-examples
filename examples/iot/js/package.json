@@ -11,6 +11,6 @@
     "@smplrspace/smplr-loader": "latest"
   },
   "devDependencies": {
-    "vite": "7.3.8"
+    "vite": "8.4.6"
   }
 }
