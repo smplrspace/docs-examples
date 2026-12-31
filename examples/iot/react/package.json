@@ -16,7 +16,7 @@
   "devDependencies": {
     "@types/react": "16.14.72",
     "@types/react-dom": "16.9.25",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vite": "7.3.8"
   }
 }
