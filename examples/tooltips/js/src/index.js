@@ -56,6 +56,8 @@ space.startViewer({
   preview: false,
   allowModeChange: true,
   disableFacadeMode: false,
+  controlsPosition: 'center-left',
+  legendPosition: 'top-right',
   onReady: () => {
     drawRooms();
     controls.addEventListener('change', drawRooms);

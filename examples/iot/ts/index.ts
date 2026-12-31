@@ -21,6 +21,7 @@ function initSpace(smplr: Smplr) {
     preview: true,
     allowModeChange: true,
     disableFacadeMode: false,
+    controlsPosition: 'center-left',
     onReady: () => updateDataLayers(),
     onError: (error) => console.error('Could not start viewer', error),
   });

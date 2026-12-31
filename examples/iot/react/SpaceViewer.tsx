@@ -29,6 +29,7 @@ export const SpaceViewer: FC = () => {
           preview: true,
           allowModeChange: true,
           disableFacadeMode: false,
+          controlsPosition: 'center-left',
           onReady: () => setViewerReady(true),
           onError: (error) => console.error('Could not start viewer', error),
         });

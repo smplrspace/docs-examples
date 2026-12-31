@@ -65,6 +65,8 @@ export function App() {
           preview: false,
           allowModeChange: true,
           disableFacadeMode: false,
+          controlsPosition: 'center-left',
+          legendPosition: 'top-right',
           onReady: () => setViewer({ smplr, space: newSpace }),
           onError: (error) => console.error('Could not start viewer', error),
           onResize: () => onResize.current(),

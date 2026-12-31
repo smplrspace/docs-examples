@@ -42,6 +42,8 @@ follow this section, not its code. `tooltips` is the model for an example with c
   built into the viewer.
 - **3D and 2D** in every example with a `Space` viewer, with the viewer's own button: `allowModeChange: true`. Where one
   of the two makes no sense, say why on the card. The map and the editor do not have this option.
+- **The viewer's controls are at the center left, its legend at the top right,** in every example:
+  `controlsPosition: 'center-left'`, and `legendPosition: 'top-right'` where there is a legend.
 - **What belongs to one space is grouped:** its ID, the token, the furniture IDs and the data, so readers can replace
   them with theirs.
 - **The element the viewer mounts in has the class `smplr-embed`.** The checks find the viewer by it.
