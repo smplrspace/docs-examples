@@ -138,9 +138,13 @@ its own, such as `basecoat-css/tabs` or `basecoat-css/range`.
 GitHub does not run the examples. For each example a pull request changes, run `npm run check -- <example>` before
 marking the pull request ready, and before merging one of Dependabot's, then post the result on the pull request.
 
-Then set the label `examples checked` yourself, once every version of those examples passes on the latest commit and you
-have looked at their screenshots. Never set it when one of them fails. A new push removes it: before setting it back, run
-the checks again if the push changed an example, `scripts/` or `checks/`.
+Then set the label `examples checked` yourself, once every version of those examples passes and you have looked at their
+screenshots. Never set it when one of them fails.
+
+- A push removes the label. Before setting it back, run the checks again if an example, `scripts/` or `checks/` changed
+  since the commit they last passed on.
+- Set it only once GitHub's own check of the last push has finished, even if it failed for lack of the label: set
+  earlier, the label is removed or not counted. Then confirm that the check passes.
 
 ## Reviewing a change to an example
 
