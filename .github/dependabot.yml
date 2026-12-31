@@ -7,6 +7,11 @@ updates:
     schedule:
       interval: monthly
     groups:
+      # React 19 only runs when these two have the same version. First, since a dependency goes to the first group it matches.
+      react:
+        patterns:
+          - react
+          - react-dom
       # One pull request per dependency across folders: a JS version has to move with its TS version.
       by-name:
         group-by: dependency-name
