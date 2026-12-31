@@ -15,7 +15,7 @@ updates:
     ignore:
       # The loader is on `latest`, and an update would pin it.
       - dependency-name: '@smplrspace/*'
-      # The examples are written for React 16 and Ant Design 3.
+      # Internet of Things is still written for React 16.
       - dependency-name: react
         update-types: ['version-update:semver-major']
       - dependency-name: react-dom
@@ -23,6 +23,4 @@ updates:
       - dependency-name: '@types/react'
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/react-dom'
-        update-types: ['version-update:semver-major']
-      - dependency-name: antd
         update-types: ['version-update:semver-major']

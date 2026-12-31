@@ -6,7 +6,7 @@ in `examples/`: nothing is shared between them.
 | Example    | What it shows                              | Versions            |
 | ---------- | ------------------------------------------ | ------------------- |
 | `iot`      | Stalls, sensors and beacons as data layers | `ts`, `js`, `react` |
-| `tooltips` | Five ways to show a tooltip on a room      | `react`             |
+| `tooltips` | Five ways to show a tooltip on a room      | `ts`, `js`, `react` |
 
 ## Run an example
 
@@ -45,8 +45,13 @@ The checks need Google Chrome. They run on your machine, not on GitHub: run them
 changes, put the result on the pull request, then set its label `examples checked`. GitHub only checks the formatting,
 the generated JavaScript, the form of the Smplr.js calls and that label, and the label only counts when set after the last push.
 
-Screenshots are compared with the ones in `checks/shots/`. A difference is reported and never fails: open the
-`.diff.png` in `checks/results/` to see it. When a change is meant, copy the new screenshot over the old one.
+Each version is checked in 3D, then in 2D. A check file that exports `skip2d`, with the reason, is only checked in 3D.
+
+Screenshots are compared with the ones in `checks/shots/`: `tooltips-ts.png` in 3D, `tooltips-ts-2d.png` in 2D. A difference is
+reported and never fails: open the `.diff.png` in `checks/results/` to see it. When a change is meant, copy the new
+screenshot over the old one.
+
+`tooltips-ts-phone.png` shows the example at phone size and is not compared: open it to check the layout.
 
 Running on `dev` needs a development copy of each example's space, in `checks/dev.local.json` (not committed), in the
 shape of `checks/dev.local.example.json`. An example with no entry is skipped. Do this before releasing Smplr.js, or ask
